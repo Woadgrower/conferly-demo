@@ -11,7 +11,8 @@
   self.oninstall=e=>e.waitUntil(Promise.all(files.map(load)).then(()=>self.skipWaiting()));
   self.onactivate=e=>e.waitUntil(self.clients.claim());
   self.onfetch=e=>{
-    const key=e.request.url===url('./')?files[0]:e.request.url;
+    const address=e.request.url.split('#')[0];
+    const key=address===url('./')?files[0]:address;
     if(e.request.method==='GET'&&files.includes(key))e.respondWith(load(key).catch(async()=>await (await caches.open(name)).match(key)||Response.error()));
   };
 })()
